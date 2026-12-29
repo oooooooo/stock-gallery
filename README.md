@@ -24,6 +24,16 @@ The charts are in four columns; `-columns` sets another number.
 Each chart keeps its size, so fewer columns help where the image is
 shrunk to a fixed width, as Slack does.
 
+To get stocks that rose, or stocks that fell, as one image with a row for
+each stock (its name, the lines of its prices and its change):
+
+```shell
+go run ./cmd/sparkline < stocks.json > up.png
+```
+
+The input is described in `cmd/sparkline/main.go`. The names may be Japanese;
+`-font` sets the font file, which defaults to Noto Sans CJK on Debian and Ubuntu.
+
 ## Demo
 
 <https://oooooooo.github.io/stock-gallery/>
