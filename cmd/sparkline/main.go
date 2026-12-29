@@ -47,7 +47,8 @@ func run(args []string, stdin io.Reader, stdout io.Writer) error {
 		return fmt.Errorf("failed to render: %w", err)
 	}
 
-	// encoded in memory first, so a failure never leaves half a PNG on stdout
+	// encoded in memory first, so a failure to draw or encode leaves nothing on stdout;
+	// a failed write can still leave a part, so the exit status tells whether the PNG is whole
 	var encoded bytes.Buffer
 
 	err = png.Encode(&encoded, img)
